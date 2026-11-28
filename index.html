@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Parul &amp; Bhavya | Wedding E-Invite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Rozha+One&display=swap" rel="stylesheet">
+  <style>
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FBF9F5;
+      color: #262320;
+    }
+    .display-serif { font-family: 'Cormorant Garamond', serif; }
+    .devanagari { font-family: 'Rozha One', serif; }
+
+    .hero-box {
+      min-height: 92vh;
+      min-height: 92dvh;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      opacity: 0;
+      -webkit-transition: opacity 1.3s ease;
+      transition: opacity 1.3s ease;
+    }
+    .bg-slide.is-active {
+      opacity: 1;
+    }
+
+    /* Smooth horizontal glide from edges toward center */
+    .glide-fig {
+      -webkit-transition: -webkit-transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      will-change: transform, opacity;
+    }
+
+    @keyframes driftDown {
+      0% {
+        -webkit-transform: translate3d(0, -18px, 0) rotate(0deg);
+        transform: translate3d(0, -18px, 0) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        -webkit-transform: translate3d(18px, 190px, 0) rotate(170deg);
+        transform: translate3d(18px, 190px, 0) rotate(170deg);
+        opacity: 0.95;
+      }
+      100% {
+        -webkit-transform: translate3d(-12px, 410px, 0) rotate(340deg);
+        transform: translate3d(-12px, 410px, 0) rotate(340deg);
+        opacity: 0;
+      }
+    }
+
+    .petal-piece {
+      position: absolute;
+      top: -18px;
+      border-radius: 75% 15% 75% 15%;
+      -webkit-animation-name: driftDown;
+      animation-name: driftDown;
+      -webkit-animation-timing-function: linear;
+      animation-timing-function: linear;
+      -webkit-animation-fill-mode: forwards;
+      animation-fill-mode: forwards;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#D8C39E]/40">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-[#FBF9F5]/95 border-b border-[#E7E0D3]">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#hero" class="display-serif italic text-2xl sm:text-3xl font-semibold text-[#262320]">
+        Parul &amp; Bhavya
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-7 text-xs uppercase tracking-[0.16em] text-[#575049]">
+        <a href="#chronicle" class="hover:text-[#9A7B4F] transition">Story</a>
+        <a href="#sketch-stage" class="hidden sm:inline hover:text-[#9A7B4F] transition">Union</a>
+        <a href="#schedule" class="hover:text-[#9A7B4F] transition">Functions</a>
+        <a href="#rsvp-box" class="bg-[#2B3A32] hover:bg-[#1C2621] text-[#FBF9F5] px-4 py-2 rounded-full transition">
+          RSVP
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative hero-box flex items-center justify-center text-center px-5 py-16 overflow-hidden">
+    <div class="absolute inset-0">
+      <div class="bg-slide is-active" style="background-image: url('IMG-20261112-WA0024.jpg');"></div>
+      <div class="bg-slide" style="background-image: url('IMG-20261112-WA0018.jpg');"></div>
+      <div class="bg-slide" style="background-image: url('IMG-20261112-WA0020.jpg');"></div>
+      <div class="bg-slide" style="background-image: url('IMG-20261112-WA0027.jpg');"></div>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/45 to-black/35 z-10"></div>
+
+    <div class="relative z-20 max-w-2xl mx-auto text-white">
+      <p class="text-xs uppercase tracking-[0.28em] text-[#EFE5D1] mb-3">
+        Save the Dates &bull; Agra, India
+      </p>
+      <h1 class="display-serif text-5xl sm:text-7xl md:text-8xl font-medium tracking-tight mb-4">
+        Parul <span class="italic font-normal text-[#E8CFA1]">&amp;</span> Bhavya
+      </h1>
+      <p class="text-sm sm:text-lg font-light text-white/90 max-w-xl mx-auto mb-7">
+        Together with our families, we joyfully invite you to join us as we begin our forever at Saura Hotel, Agra.
+      </p>
+
+      <div class="inline-block border border-white/35 bg-black/25 rounded-full px-6 py-2.5 text-xs uppercase tracking-[0.2em] mb-9">
+        Wedding Day: January 25, 2027 &bull; 12:00 PM Noon
+      </div>
+
+      <!-- Countdown -->
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto mb-9">
+        <div class="bg-black/40 border border-white/20 rounded-xl py-3 px-2">
+          <span id="cd-days" class="display-serif text-3xl sm:text-4xl block leading-none">00</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-white/75 mt-1 block">Days</span>
+        </div>
+        <div class="bg-black/40 border border-white/20 rounded-xl py-3 px-2">
+          <span id="cd-hours" class="display-serif text-3xl sm:text-4xl block leading-none">00</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-white/75 mt-1 block">Hours</span>
+        </div>
+        <div class="bg-black/40 border border-white/20 rounded-xl py-3 px-2">
+          <span id="cd-mins" class="display-serif text-3xl sm:text-4xl block leading-none">00</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-white/75 mt-1 block">Mins</span>
+        </div>
+        <div class="bg-black/40 border border-white/20 rounded-xl py-3 px-2">
+          <span id="cd-secs" class="display-serif text-3xl sm:text-4xl block leading-none">00</span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-white/75 mt-1 block">Secs</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="#schedule" class="bg-[#C8A46D] hover:bg-[#b59159] text-[#1D1A16] font-medium text-xs uppercase tracking-[0.18em] px-6 py-3.5 rounded-full transition">
+          View Functions &amp; Venues
+        </a>
+        <a href="#rsvp-box" class="bg-white/15 hover:bg-white/25 border border-white/40 text-white text-xs uppercase tracking-[0.18em] px-6 py-3.5 rounded-full transition">
+          RSVP by Dec 30, 2026
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story & Photo Grid -->
+  <section id="chronicle" class="py-20 px-5 max-w-5xl mx-auto">
+    <div class="max-w-3xl mx-auto text-center mb-14">
+      <p class="text-xs uppercase tracking-[0.24em] text-[#9A7B4F] mb-2">How We Found Forever</p>
+      <h2 class="display-serif text-4xl sm:text-5xl text-[#262320] mb-5">Our Story</h2>
+      <p class="text-sm sm:text-base leading-relaxed text-[#4F4942] font-light">
+        Two curious interns bonding over warm cups of office chai never guessed where that first conversation would lead. Through nonstop inside jokes, coffee-and-dosa catchups, late movie nights, and shared Diet Cokes, friendship slowly turned into home. Now we are overjoyed to step into marriage surrounded by everyone we cherish most.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+      <div class="md:col-span-4 rounded-2xl overflow-hidden border border-[#E7E0D3] bg-white shadow-sm">
+        <img src="IMG-20261112-WA0020.jpg" alt="Parul and Bhavya" class="w-full h-72 object-cover object-top">
+      </div>
+      <div class="md:col-span-4 rounded-2xl overflow-hidden border-2 border-[#C8A46D] bg-white shadow-md">
+        <img src="IMG-20261112-WA0013.jpg" alt="Parul and Bhavya together" class="w-full h-96 object-cover object-top">
+      </div>
+      <div class="md:col-span-4 rounded-2xl overflow-hidden border border-[#E7E0D3] bg-white shadow-sm">
+        <img src="IMG-20261112-WA0027.jpg" alt="Parul and Bhavya smiling" class="w-full h-72 object-cover object-top">
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+      <div class="rounded-2xl overflow-hidden border border-[#E7E0D3] bg-white shadow-sm">
+        <img src="IMG-20261112-WA0018.jpg" alt="Parul and Bhavya laughing" class="w-full h-64 object-cover object-center">
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-[#E7E0D3] bg-white shadow-sm">
+        <img src="IMG-20261112-WA0024.jpg" alt="Parul and Bhavya under chandelier" class="w-full h-64 object-cover object-center">
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Two-Figure Gliding Animation & Petal Shower Stage -->
+  <section id="sketch-stage" class="py-20 px-5 bg-[#F3EFE6] border-y border-[#E7E0D3]">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="text-xs uppercase tracking-[0.24em] text-[#9A7B4F] mb-2">Interactive Union</p>
+      <h2 class="display-serif text-4xl sm:text-5xl text-[#262320] mb-3">Coming Together</h2>
+      <p class="text-sm text-[#575049] font-light mb-8">
+        Tap <strong>Bring Us Together</strong> to bring Bhavya and Parul from opposite ends of the frame right beside each other, and tap the flowers to shower petals.
+      </p>
+
+     <div id="petalCanvas" onclick="dropPetals('marigold')"
+           class="relative mx-auto max-w-2xl h-80 sm:h-96 rounded-3xl border border-[#DFD5C3] bg-[#FFFDF9] shadow-md overflow-hidden cursor-pointer select-none flex items-end justify-between px-1 sm:px-3 pb-3">
+        <div id="petalContainer" class="pointer-events-none absolute inset-0 z-20 overflow-hidden"></div>
+
+        <!-- Left Figure: Bhavya -->
+        <div id="bhavyaGlide" class="glide-fig relative z-10 w-[44%] max-w-[210px] flex flex-col items-center">
+          <img src="bhavya-sherwani.jpg"
+               alt="Bhavya in festive sherwani"
+               class="h-60 sm:h-80 w-auto object-contain mix-blend-multiply">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#575049] mt-1">Bhavya</span>
+        </div>
+
+        <!-- Right Figure: Parul -->
+        <div id="parulGlide" class="glide-fig relative z-10 w-[44%] max-w-[210px] flex flex-col items-center">
+          <img src="parul-lehenga.jpg"
+               alt="Parul in festive lehenga"
+               class="h-60 sm:h-80 w-auto object-contain mix-blend-multiply">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#575049] mt-1">Parul</span>
+        </div>
+
+        <!-- Side-by-Side Holding Hands State (shown when "Bring Us Together" is active) -->
+        <div id="togetherLayer"
+             class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center opacity-0 transition-opacity duration-700"
+             style="-webkit-transition: opacity 0.7s ease;">
+          <img src="couple-together.jpg"
+               alt="Bhavya and Parul standing side by side holding hands"
+               class="max-h-full max-w-full object-contain mix-blend-multiply">
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap justify-center gap-2.5">
+        <button type="button" id="closerBtn" onclick="toggleCloser()"
+                class="bg-[#2B3A32] hover:bg-[#1C2621] text-white text-xs uppercase tracking-[0.16em] px-5 py-3 rounded-full transition">
+          Bring Us Together
+        </button>
+        <button type="button" onclick="event.stopPropagation(); dropPetals('marigold')"
+                class="bg-[#F4C430] hover:bg-[#e3b320] text-[#262320] font-medium text-xs uppercase tracking-[0.14em] px-4 py-3 rounded-full transition">
+          Marigold Petals
+        </button>
+        <button type="button" onclick="event.stopPropagation(); dropPetals('rose')"
+                class="bg-[#E5989B] hover:bg-[#d68588] text-[#262320] font-medium text-xs uppercase tracking-[0.14em] px-4 py-3 rounded-full transition">
+          Rose Petals
+        </button>
+        <button type="button" onclick="event.stopPropagation(); dropPetals('jasmine')"
+                class="bg-white hover:bg-[#FAF7F2] text-[#262320] border border-[#D8CEBC] font-medium text-xs uppercase tracking-[0.14em] px-4 py-3 rounded-full transition">
+          Jasmine Petals
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Functions, Themes, Timeframes & Venues -->
+  <section id="schedule" class="py-20 px-5 max-w-5xl mx-auto">
+    <div class="text-center mb-10">
+      <p class="text-xs uppercase tracking-[0.24em] text-[#9A7B4F] mb-2">Celebration Guide</p>
+      <h2 class="display-serif text-4xl sm:text-5xl text-[#262320] mb-3">Functions, Themes &amp; Locations</h2>
+      <p class="text-sm text-[#575049] font-light">
+        Click a function tab to view its theme, timeframe prospects, venue, and map.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2.5 mb-8" role="tablist">
+      <button type="button" id="btn-haldi" onclick="openFunction('haldi')"
+              class="fn-tab bg-[#2B3A32] text-white px-4 py-3 rounded-xl text-xs uppercase tracking-[0.14em] transition">
+        Haldi &amp; Lunch
+      </button>
+      <button type="button" id="btn-ladde" onclick="openFunction('ladde')"
+              class="fn-tab bg-white text-[#262320] border border-[#E7E0D3] hover:bg-[#F3EFE6] px-4 py-3 rounded-xl text-xs uppercase tracking-[0.14em] transition">
+        Sindhi Ladde &amp; Dinner
+      </button>
+      <button type="button" id="btn-wedding" onclick="openFunction('wedding')"
+              class="fn-tab bg-white text-[#262320] border border-[#E7E0D3] hover:bg-[#F3EFE6] px-4 py-3 rounded-xl text-xs uppercase tracking-[0.14em] transition">
+        Barat, Wedding &amp; Lunch
+      </button>
+      <button type="button" id="btn-reception" onclick="openFunction('reception')"
+              class="fn-tab bg-white text-[#262320] border border-[#E7E0D3] hover:bg-[#F3EFE6] px-4 py-3 rounded-xl text-xs uppercase tracking-[0.14em] transition">
+        Reception cum Dinner
+      </button>
+    </div>
+
+    <!-- 1. Haldi & Lunch -->
+    <div id="view-haldi" class="fn-view bg-white rounded-2xl border border-[#E7E0D3] shadow-sm overflow-hidden">
+      <div class="bg-[#FFF4CC] px-6 sm:px-8 py-5 border-b border-[#E7E0D3] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] text-[#8C6D2F] font-semibold">24.01.2027 &bull; Afternoon</span>
+          <h3 class="display-serif text-3xl sm:text-4xl text-[#262320]">Haldi &amp; Lunch</h3>
+        </div>
+        <span class="text-xs uppercase tracking-[0.16em] bg-white/80 px-3.5 py-1.5 rounded-full text-[#575049]">
+          Satsang Ghar, Agra
+        </span>
+      </div>
+      <div class="p-6 sm:p-8 grid md:grid-cols-2 gap-8">
+        <div class="space-y-5">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1.5">The Occasion</h4>
+            <p class="text-sm text-[#4F4942] font-light leading-relaxed">
+              A sunny afternoon of haldi blessings, floral cheer, music, and a celebratory lunch as the wedding festivities begin.
+            </p>
+          </div>
+          <div class="bg-[#FBF9F5] p-4 rounded-xl border border-[#E7E0D3]">
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1">Theme &amp; Attire</h4>
+            <p class="display-serif text-2xl text-[#262320]">Sunshine Marigold &amp; Festive Haldi</p>
+            <p class="text-xs text-[#575049] font-light mt-1">Yellow, mustard, marigold, or ivory ethnic wear.</p>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-2">Timeframe Prospects</h4>
+            <ul class="space-y-2 text-sm text-[#4F4942] border-l-2 border-[#C8A46D] pl-4">
+              <li><strong>Afternoon Arrival:</strong> Guests gather &amp; settle in</li>
+              <li><strong>Haldi Session:</strong> Turmeric &amp; floral festivities</li>
+              <li><strong>Following:</strong> Festive Afternoon Lunch</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-[#FBF9F5] p-5 rounded-xl border border-[#E7E0D3] flex flex-col justify-between">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1">Venue &amp; Location</h4>
+            <p class="display-serif text-2xl font-semibold text-[#262320]">Satsang Ghar</p>
+            <p class="text-xs text-[#575049] mb-3">Kamla Nagar, Brij Vihar Phase 2, Agra, UP, India</p>
+            <div class="w-full h-52 rounded-lg overflow-hidden border border-[#E7E0D3] mb-4">
+              <iframe class="w-full h-full" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Satsang+Ghar+Kamla+Nagar+Brij+Vihar+Phase+2+Agra&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Satsang+Ghar+Kamla+Nagar+Brij+Vihar+Phase+2+Agra" target="_blank" rel="noopener noreferrer"
+             class="block text-center bg-[#2B3A32] hover:bg-[#1C2621] text-white text-xs uppercase tracking-[0.18em] py-3 rounded-xl transition">
+            Open Location in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Sindhi Ladde & Dinner -->
+    <div id="view-ladde" class="fn-view hidden bg-white rounded-2xl border border-[#E7E0D3] shadow-sm overflow-hidden">
+      <div class="bg-[#EFE6F5] px-6 sm:px-8 py-5 border-b border-[#E7E0D3] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] text-[#6E4785] font-semibold">24.01.2027 &bull; Evening &amp; Stay</span>
+          <h3 class="display-serif text-3xl sm:text-4xl text-[#262320]">Sindhi Ladde &amp; Dinner</h3>
+        </div>
+        <span class="text-xs uppercase tracking-[0.16em] bg-white/80 px-3.5 py-1.5 rounded-full text-[#575049]">
+          Hotel Poonam Plaza, Agra
+        </span>
+      </div>
+      <div class="p-6 sm:p-8 grid md:grid-cols-2 gap-8">
+        <div class="space-y-5">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1.5">The Occasion</h4>
+            <p class="text-sm text-[#4F4942] font-light leading-relaxed">
+              Joyous Sindhi Ladde songs, lively family moments, and dinner—with guest stay arranged right at the venue.
+            </p>
+          </div>
+          <div class="bg-[#FBF9F5] p-4 rounded-xl border border-[#E7E0D3]">
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1">Theme &amp; Attire</h4>
+            <p class="display-serif text-2xl text-[#262320]">Festive Evening &amp; Cultural Glam</p>
+            <p class="text-xs text-[#575049] font-light mt-1">Rich festive hues, ethnic elegance, or smart evening wear.</p>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-2">Timeframe Prospects</h4>
+            <ul class="space-y-2 text-sm text-[#4F4942] border-l-2 border-[#C8A46D] pl-4">
+              <li><strong>Stay Check-In:</strong> Accommodation arranged at Hotel Poonam Plaza</li>
+              <li><strong>Evening:</strong> Sindhi Ladde &amp; celebratory gathering</li>
+              <li><strong>Dinner:</strong> Hosted dinner at the venue</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-[#FBF9F5] p-5 rounded-xl border border-[#E7E0D3] flex flex-col justify-between">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1">Venue &amp; Stay Location</h4>
+            <p class="display-serif text-2xl font-semibold text-[#262320]">Hotel Poonam Plaza</p>
+            <p class="text-xs text-[#575049] mb-3">Agra, UP, India (Stay &amp; Dinner Arranged)</p>
+            <div class="w-full h-52 rounded-lg overflow-hidden border border-[#E7E0D3] mb-4">
+              <iframe class="w-full h-full" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Hotel+Poonam+Plaza+Agra&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Poonam+Plaza+Agra" target="_blank" rel="noopener noreferrer"
+             class="block text-center bg-[#2B3A32] hover:bg-[#1C2621] text-white text-xs uppercase tracking-[0.18em] py-3 rounded-xl transition">
+            Open Location in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Barat, Wedding & Lunch -->
+    <div id="view-wedding" class="fn-view hidden bg-white rounded-2xl border border-[#E7E0D3] shadow-sm overflow-hidden">
+      <div class="bg-[#F9E4DF] px-6 sm:px-8 py-5 border-b border-[#E7E0D3] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] text-[#8E3B2E] font-semibold">25.01.2027 &bull; 12:00 PM Noon Onwards</span>
+          <h3 class="display-serif text-3xl sm:text-4xl text-[#262320]">Barat, Wedding &amp; Lunch</h3>
+        </div>
+        <span class="text-xs uppercase tracking-[0.16em] bg-white/80 px-3.5 py-1.5 rounded-full text-[#575049]">
+          Saura Hotel Agra
+        </span>
+      </div>
+      <div class="p-6 sm:p-8 grid md:grid-cols-2 gap-8">
+        <div class="space-y-5">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1.5">The Occasion</h4>
+            <p class="text-sm text-[#4F4942] font-light leading-relaxed">
+              The Barat assembles at Saura Hotel Agra and proceeds to the wedding setup at 12:00 PM noon, followed by lunch at the same venue, followed by the wedding ceremony and pheras with High Tea simultaneously.
+            </p>
+          </div>
+          <div class="bg-[#FBF9F5] p-4 rounded-xl border border-[#E7E0D3]">
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1">Theme &amp; Attire</h4>
+            <p class="display-serif text-2xl text-[#262320]">Classic Royal &amp; Daytime Elegance</p>
+            <p class="text-xs text-[#575049] font-light mt-1">Traditional wedding attire in soft pastels, gold, or crimson.</p>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-2">Timeframe Prospects</h4>
+            <ul class="space-y-2 text-sm text-[#4F4942] border-l-2 border-[#C8A46D] pl-4">
+              <li><strong>12:00 PM Noon:</strong> Barat assembles at Saura Hotel Agra &amp; heads to wedding setup</li>
+              <li><strong>Next:</strong> Wedding Lunch at the same venue</li>
+              <li><strong>Followed By:</strong> Wedding ceremony &amp; pheras with High Tea simultaneously</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-[#FBF9F5] p-5 rounded-xl border border-[#E7E0D3] flex flex-col justify-between">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1">Venue &amp; Location</h4>
+            <p class="display-serif text-2xl font-semibold text-[#262320]">Saura Hotel Agra</p>
+            <p class="text-xs text-[#575049] mb-3">Agra, India</p>
+            <div class="w-full h-52 rounded-lg overflow-hidden border border-[#E7E0D3] mb-4">
+              <iframe class="w-full h-full" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Saura+Hotel+Agra&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Saura+Hotel+Agra" target="_blank" rel="noopener noreferrer"
+             class="block text-center bg-[#2B3A32] hover:bg-[#1C2621] text-white text-xs uppercase tracking-[0.18em] py-3 rounded-xl transition">
+            Open Location in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Reception cum Dinner -->
+    <div id="view-reception" class="fn-view hidden bg-white rounded-2xl border border-[#E7E0D3] shadow-sm overflow-hidden">
+      <div class="bg-[#EAE5DC] px-6 sm:px-8 py-5 border-b border-[#E7E0D3] flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-[0.18em] text-[#575049] font-semibold">25.01.2027 &bull; Evening</span>
+          <h3 class="display-serif text-3xl sm:text-4xl text-[#262320]">Reception cum Dinner</h3>
+        </div>
+        <span class="text-xs uppercase tracking-[0.16em] bg-white/80 px-3.5 py-1.5 rounded-full text-[#575049]">
+          Saura Hotel Agra
+        </span>
+      </div>
+      <div class="p-6 sm:p-8 grid md:grid-cols-2 gap-8">
+        <div class="space-y-5">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1.5">The Occasion</h4>
+            <p class="text-sm text-[#4F4942] font-light leading-relaxed">
+              The newlywed couple together with their families warmly host guests like yourself over for a celebratory reception dinner.
+            </p>
+          </div>
+          <div class="bg-[#FBF9F5] p-4 rounded-xl border border-[#E7E0D3]">
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1">Theme &amp; Attire</h4>
+            <p class="display-serif text-2xl text-[#262320]">Evening Soirée &amp; Celebration</p>
+            <p class="text-xs text-[#575049] font-light mt-1">Evening gowns, cocktail sarees, suits, or bandhgalas.</p>
+          </div>
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-2">Timeframe Prospects</h4>
+            <ul class="space-y-2 text-sm text-[#4F4942] border-l-2 border-[#C8A46D] pl-4">
+              <li><strong>Evening Gathering:</strong> Newlywed couple &amp; families welcome guests</li>
+              <li><strong>Celebrations:</strong> Warm wishes &amp; evening toasts</li>
+              <li><strong>Dinner:</strong> Reception dinner together</li>
+            </ul>
+          </div>
+        </div>
+        <div class="bg-[#FBF9F5] p-5 rounded-xl border border-[#E7E0D3] flex flex-col justify-between">
+          <div>
+            <h4 class="text-xs uppercase tracking-[0.18em] text-[#9A7B4F] font-semibold mb-1">Venue &amp; Location</h4>
+            <p class="display-serif text-2xl font-semibold text-[#262320]">Saura Hotel Agra</p>
+            <p class="text-xs text-[#575049] mb-3">Agra, India</p>
+            <div class="w-full h-52 rounded-lg overflow-hidden border border-[#E7E0D3] mb-4">
+              <iframe class="w-full h-full" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Saura+Hotel+Agra&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Saura+Hotel+Agra" target="_blank" rel="noopener noreferrer"
+             class="block text-center bg-[#2B3A32] hover:bg-[#1C2621] text-white text-xs uppercase tracking-[0.18em] py-3 rounded-xl transition">
+            Open Location in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP Section -->
+  <section id="rsvp-box" class="py-20 px-5 bg-[#F3EFE6] border-t border-[#E7E0D3]">
+    <div class="max-w-xl mx-auto">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.24em] text-[#9A7B4F] mb-2">Guest Response</p>
+        <h2 class="display-serif text-4xl sm:text-5xl text-[#262320] mb-2">R.S.V.P.</h2>
+        <p class="text-sm text-[#575049] font-light">Kindly share your response by <strong>December 30, 2026</strong>.</p>
+      </div>
+
+      <form id="inviteRsvpForm" class="bg-white p-6 sm:p-8 rounded-2xl border border-[#E7E0D3] shadow-sm space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-[0.15em] text-[#575049] mb-1">Full Name</label>
+          <input type="text" name="Name" required placeholder="Your full name"
+                 class="w-full border border-[#D8CEBC] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#9A7B4F]">
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-[0.15em] text-[#575049] mb-1">Phone / WhatsApp</label>
+          <input type="tel" name="Phone" required placeholder="Contact number"
+                 class="w-full border border-[#D8CEBC] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#9A7B4F]">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs uppercase tracking-[0.15em] text-[#575049] mb-1">Attendance</label>
+            <select name="Attending" class="w-full border border-[#D8CEBC] rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#9A7B4F]">
+              <option value="Joyfully Accepts">Joyfully Accepts</option>
+              <option value="Regretfully Declines">Regretfully Declines</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs uppercase tracking-[0.15em] text-[#575049] mb-1">Guests</label>
+            <select name="Guests" class="w-full border border-[#D8CEBC] rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#9A7B4F]">
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5+</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-[0.15em] text-[#575049] mb-1">Notes &amp; Wishes</label>
+          <textarea name="Notes" rows="3" placeholder="Stay/travel notes or warm wishes..."
+                    class="w-full border border-[#D8CEBC] rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#9A7B4F]"></textarea>
+        </div>
+
+        <button type="submit" id="rsvpSubmitBtn"
+                class="w-full bg-[#2B3A32] hover:bg-[#1C2621] text-white text-xs uppercase tracking-[0.2em] py-4 rounded-xl transition">
+          Send RSVP
+        </button>
+        <p id="rsvpOk" class="hidden text-center text-sm text-emerald-700 pt-1">Thank you! Your RSVP has been recorded.</p>
+        <p id="rsvpFail" class="hidden text-center text-sm text-rose-600 pt-1">Could not send RSVP. Please check the script URL and try again.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-5 text-center bg-[#FBF9F5] border-t border-[#E7E0D3]">
+    <p class="text-2xl sm:text-3xl tracking-wide text-[#262320] mb-1">
+      #ParulKa<span class="devanagari text-3xl sm:text-4xl">भव्य</span>
+    </p>
+    <p class="text-xs uppercase tracking-[0.2em] text-[#7A7268]">
+      January 24–25, 2027 &bull; Saura Hotel, Agra, India
+    </p>
+  </footer>
+
+  <script>
+    // Slideshow
+    const bgSlides = document.querySelectorAll("#hero .bg-slide");
+    let slideIdx = 0;
+    setInterval(() => {
+      bgSlides[slideIdx].classList.remove("is-active");
+      slideIdx = (slideIdx + 1) % bgSlides.length;
+      bgSlides[slideIdx].classList.add("is-active");
+    }, 4500);
+
+    // Function Tabs
+    function openFunction(name) {
+      const all = ["haldi", "ladde", "wedding", "reception"];
+      all.forEach((key) => {
+        const panel = document.getElementById("view-" + key);
+        const btn = document.getElementById("btn-" + key);
+        if (key === name) {
+          panel.classList.remove("hidden");
+          btn.className = "fn-tab bg-[#2B3A32] text-white px-4 py-3 rounded-xl text-xs uppercase tracking-[0.14em] transition";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "fn-tab bg-white text-[#262320] border border-[#E7E0D3] hover:bg-[#F3EFE6] px-4 py-3 rounded-xl text-xs uppercase tracking-[0.14em] transition";
+        }
+      });
+    }
+
+    // Two Separate Figures Gliding From Edges to Meet Near Center
+    let togetherState = false;
+    function toggleCloser() {
+      togetherState = !togetherState;
+      const bhavyaEl = document.getElementById("bhavyaGlide");
+      const parulEl = document.getElementById("parulGlide");
+      const togetherEl = document.getElementById("togetherLayer");
+      const btn = document.getElementById("closerBtn");
+
+      if (togetherState) {
+        bhavyaEl.style.webkitTransform = "translate3d(28%, 0, 0)";
+        bhavyaEl.style.transform = "translate3d(28%, 0, 0)";
+        parulEl.style.webkitTransform = "translate3d(-28%, 0, 0)";
+        parulEl.style.transform = "translate3d(-28%, 0, 0)";
+        bhavyaEl.style.opacity = "0";
+        parulEl.style.opacity = "0";
+        togetherEl.style.opacity = "1";
+        btn.innerText = "Separate";
+        dropPetals("rose");
+      } else {
+        bhavyaEl.style.webkitTransform = "translate3d(0, 0, 0)";
+        bhavyaEl.style.transform = "translate3d(0, 0, 0)";
+        parulEl.style.webkitTransform = "translate3d(0, 0, 0)";
+        parulEl.style.transform = "translate3d(0, 0, 0)";
+        bhavyaEl.style.opacity = "1";
+        parulEl.style.opacity = "1";
+        togetherEl.style.opacity = "0";
+        btn.innerText = "Bring Us Together";
+      }
+    }
+
+    function dropPetals(kind = "marigold") {
+      const container = document.getElementById("petalContainer");
+      const sets = {
+        marigold: ["#F4C430", "#E67E22", "#F7DC6F"],
+        rose: ["#E5989B", "#D95F66", "#F4ACB7"],
+        jasmine: ["#FFFDF9", "#F4EFE2", "#E6DEC8"]
+      };
+      const palette = sets[kind] || sets.marigold;
+
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("span");
+        el.className = "petal-piece";
+        const w = 10 + Math.random() * 9;
+        el.style.width = `${w}px`;
+        el.style.height = `${w * 0.72}px`;
+        el.style.left = `${Math.random() * 94}%`;
+        el.style.backgroundColor = palette[Math.floor(Math.random() * palette.length)];
+        const dur = 1.8 + Math.random() * 1.4;
+        const del = Math.random() * 0.4;
+        el.style.webkitAnimationDuration = `${dur}s`;
+        el.style.animationDuration = `${dur}s`;
+        el.style.webkitAnimationDelay = `${del}s`;
+        el.style.animationDelay = `${del}s`;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), (dur + del) * 1000 + 250);
+      }
+    }
+
+    // iOS-safe countdown to January 25, 2027 at 12:00 PM Noon
+    const targetTime = new Date(2027, 0, 25, 12, 0, 0).getTime();
+    setInterval(() => {
+      const rem = targetTime - Date.now();
+      if (rem > 0) {
+        document.getElementById("cd-days").innerText = Math.floor(rem / 86400000);
+        document.getElementById("cd-hours").innerText = Math.floor((rem % 86400000) / 3600000);
+        document.getElementById("cd-mins").innerText = Math.floor((rem % 3600000) / 60000);
+        document.getElementById("cd-secs").innerText = Math.floor((rem % 60000) / 1000);
+      }
+    }, 1000);
+
+    // Google Sheets RSVP via Apps Script (/exec URL)
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyuOgU0xELd6Ig6q34c7HOs6XjIYPQp9Ryg91wi8qnGe0rsKefbrim1Ae44MJC5O3Fn8w/exec";
+
+    document.getElementById("inviteRsvpForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("rsvpSubmitBtn");
+      const ok = document.getElementById("rsvpOk");
+      const fail = document.getElementById("rsvpFail");
+
+      if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
+        fail.innerText = "Add your deployed Google Apps Script Web App URL in the code first.";
+        fail.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Sending...";
+      ok.classList.add("hidden");
+      fail.classList.add("hidden");
+
+      const payload = new URLSearchParams(new FormData(this));
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: payload.toString()
+      })
+      .then(() => {
+        ok.classList.remove("hidden");
+        btn.disabled = false;
+        btn.innerText = "Send RSVP";
+        this.reset();
+      })
+      .catch(() => {
+        fail.classList.remove("hidden");
+        btn.disabled = false;
+        btn.innerText = "Send RSVP";
+      });
+    });
+  </script>
+</body>
+</html>
